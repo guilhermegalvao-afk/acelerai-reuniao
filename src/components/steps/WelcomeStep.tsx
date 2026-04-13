@@ -5,32 +5,32 @@ export function WelcomeStep() {
   const go = useAppStore(s => s.goToSlide);
 
   return (
-    <div className="min-h-full flex items-center justify-center p-6">
-      <div className="text-center max-w-lg w-full">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 15 }} className="text-7xl mb-8">
-          🚀
-        </motion.div>
+    <div className="min-h-full flex items-center justify-center px-5 py-12">
+      <div className="text-center max-w-md w-full">
+        <motion.div initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 14 }}
+          className="text-6xl mb-8 inline-block"
+        >🚀</motion.div>
 
-        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-          className="font-display font-black text-5xl md:text-7xl uppercase leading-[.95] tracking-tight mb-3"
+        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+          className="font-display font-black text-[44px] sm:text-[56px] md:text-[68px] uppercase leading-[.92] tracking-tight mb-4"
         >
           <span className="text-gradient">Diagnóstico</span><br/>
-          <span className="text-white">Estratégico</span>
+          Estratégico
         </motion.h1>
 
-        <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.4, duration: 0.6 }}
-          className="h-[2px] w-48 mx-auto mb-6 origin-left"
-          style={{ background: 'linear-gradient(90deg, transparent, #FF0058, #8B5CF6, transparent)' }}
+        <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.3, duration: 0.5 }}
+          className="h-px w-40 mx-auto mb-6 origin-left bg-gradient-to-r from-transparent via-pk to-transparent"
         />
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-          className="text-g2 text-[15px] leading-relaxed mb-10 max-w-md mx-auto"
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
+          className="text-[15px] text-g2 leading-relaxed mb-10 max-w-sm mx-auto"
         >
-          Em 20 minutos, vamos diagnosticar o potencial real do seu negócio e mostrar como empresas do seu segmento estão acelerando com artistas nacionais.
+          Em 20 minutos, vamos diagnosticar o potencial real do seu negócio e mostrar como empresas do seu segmento estão acelerando.
         </motion.p>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-          className="flex justify-center gap-10 mb-10"
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}
+          className="flex justify-center gap-8 sm:gap-12 mb-10"
         >
           {[
             { v: '10.000+', l: 'Empresas' },
@@ -38,17 +38,16 @@ export function WelcomeStep() {
             { v: '4.6x', l: 'ROAS médio' },
           ].map((s, i) => (
             <div key={i} className="text-center">
-              <div className="font-display font-black text-2xl text-pk">{s.v}</div>
-              <div className="font-display font-bold text-[9px] tracking-[.14em] uppercase text-g3 mt-0.5">{s.l}</div>
+              <div className="font-display font-black text-[22px] text-pk">{s.v}</div>
+              <div className="text-[11px] text-g3 font-medium mt-0.5">{s.l}</div>
             </div>
           ))}
         </motion.div>
 
-        <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-          whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}
+        <motion.button initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
+          whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}
           onClick={() => go(1)}
-          className="font-display font-extrabold text-[15px] tracking-[.12em] uppercase text-white py-4 px-14 rounded-2xl border-none cursor-pointer"
-          style={{ background: 'linear-gradient(135deg,#FF1060,#FF0058,#CC0050)', boxShadow: '0 4px 32px rgba(255,0,88,.4), 0 0 80px rgba(255,0,88,.1)' }}
+          className="text-[15px] font-semibold text-white bg-pk hover:bg-pk2 px-10 py-3.5 rounded-xl cursor-pointer transition-all duration-200 animate-pulse-glow"
         >
           Começar →
         </motion.button>

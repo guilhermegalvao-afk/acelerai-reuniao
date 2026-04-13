@@ -5,7 +5,6 @@ import { useKeyboard } from '@/hooks/useKeyboard';
 import { PHASES, getPhase, TOTAL_SLIDES } from '@/data/phases';
 import { formatTimer } from '@/hooks/useTimer';
 
-// Steps
 import { WelcomeStep } from '@/components/steps/WelcomeStep';
 import { ContextStep } from '@/components/steps/ContextStep';
 import { SolutionIntroStep } from '@/components/steps/SolutionIntroStep';
@@ -26,8 +25,6 @@ import { FinalStep } from '@/components/steps/FinalStep';
 
 function StepContent() {
   const step = useAppStore(s => s.currentSlide);
-  const seg = useAppStore(s => s.seg);
-
   switch (step) {
     case 0: return <WelcomeStep />;
     case 1: return <ContextStep />;
@@ -71,97 +68,113 @@ export default function App() {
   const next = useAppStore(s => s.nextSlide);
   const prev = useAppStore(s => s.prevSlide);
   const goTo = useAppStore(s => s.goToSlide);
-
   const phase = getPhase(step);
   const progress = (step / (TOTAL_SLIDES - 1)) * 100;
 
   return (
-    <div className="h-screen flex flex-col bg-bg overflow-hidden">
+    <div className="h-screen flex flex-col bg-bg">
 
-      {/* ─── TOP BAR ─── */}
-      <header className="flex-shrink-0 h-12 flex items-center justify-between px-5 border-b border-[rgba(255,255,255,.06)] bg-[rgba(10,10,16,.95)] backdrop-blur-xl relative z-50">
-        {/* Progress bar */}
-        <div className="absolute bottom-0 left-0 h-[2px] bg-pk transition-all duration-700 ease-out" style={{ width: `${progress}%`, boxShadow: '0 0 12px rgba(255,0,88,.6), 0 0 30px rgba(255,0,88,.3)' }} />
+      {/* ═══ TOP NAV ═══ */}
+      <header className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-s2 bg-s1 relative z-50">
+        {/* Progress */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-pk transition-all duration-700 ease-out"
+          style={{ width: `${progress}%` }}
+        />
 
         {/* Logo */}
-        <div className="font-display font-black text-base lowercase tracking-tight">
+        <div className="font-display font-black text-lg lowercase shrink-0">
           aceler<span className="text-pk">aí</span>
         </div>
 
-        {/* Center - Phase nav */}
-        <div className="hidden md:flex items-center gap-1">
-          {PHASES.map((p, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(p.range[0])}
-              className={`
-                flex items-center gap-1.5 px-3 py-1 rounded-lg text-[10px] font-display font-bold tracking-[.1em] uppercase cursor-pointer transition-all duration-300 border
-                ${i === phase.seg
-                  ? 'text-pk border-[rgba(255,0,88,.3)] bg-[rgba(255,0,88,.08)]'
-                  : i < phase.seg
-                    ? 'text-g3 border-transparent bg-transparent'
-                    : 'text-[rgba(255,255,255,.15)] border-transparent bg-transparent'
-                }
-              `}
-            >
-              <span className="text-xs">{p.icon}</span>
-              <span className="hidden lg:inline">{p.lbl}</span>
-            </button>
-          ))}
-        </div>
+        {/* Phase pills — center */}
+        <nav className="hidden sm:flex items-center gap-1 mx-4">
+          {PHASES.map((p, i) => {
+            const active = i === phase.seg;
+            const done = i < phase.seg;
+            return (
+              <button
+                key={i}
+                onClick={() => goTo(p.range[0])}
+                className={`
+                  flex items-center gap-1.5 px-3 py-1.5 rounded-lg
+                  text-[11px] font-medium tracking-wide cursor-pointer
+                  transition-all duration-200 border
+                  ${active
+                    ? 'text-pk border-pk/30 bg-pk/8'
+                    : done
+                      ? 'text-g3 border-transparent hover:text-g2 hover:bg-s2'
+                      : 'text-g3/40 border-transparent cursor-default'
+                  }
+                `}
+              >
+                <span className="text-sm">{p.icon}</span>
+                <span className="hidden lg:inline">{p.lbl}</span>
+              </button>
+            );
+          })}
+        </nav>
 
         {/* Right */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4 shrink-0">
           {xp > 0 && (
-            <div className="flex items-center gap-1 text-[10px] font-display font-bold tracking-wider uppercase text-g3">
-              <span className="text-pk font-black text-sm">{xp}</span> XP
-            </div>
+            <span className="text-[11px] font-medium text-g3">
+              <span className="text-pk font-bold">{xp}</span> XP
+            </span>
           )}
-          <div className="flex items-center gap-1.5 text-g3 text-xs font-display font-bold">
+          <div className="flex items-center gap-1.5 text-[12px] text-g3 font-mono tabular-nums">
             <span className="w-1.5 h-1.5 rounded-full bg-pk animate-blink" />
             {formatTimer(timerSec)}
           </div>
         </div>
       </header>
 
-      {/* ─── MAIN ─── */}
+      {/* ═══ CONTENT ═══ */}
       <main className="flex-1 overflow-hidden relative">
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="absolute inset-0 overflow-y-auto"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            className="absolute inset-0 overflow-y-auto overscroll-contain"
           >
             <StepContent />
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {/* ─── BOTTOM BAR ─── */}
-      <footer className="flex-shrink-0 h-14 flex items-center justify-between px-5 border-t border-[rgba(255,255,255,.06)] bg-[rgba(10,10,16,.95)] backdrop-blur-xl relative z-50">
+      {/* ═══ BOTTOM BAR ═══ */}
+      <footer className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-t border-s2 bg-s1 relative z-50">
         <button
           onClick={prev}
           disabled={step === 0}
-          className="font-display font-bold text-[11px] tracking-[.08em] uppercase text-g3 px-4 py-2 rounded-lg border border-[rgba(255,255,255,.06)] hover:text-g1 hover:border-[rgba(255,255,255,.12)] disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-all"
+          className="
+            text-[13px] font-medium text-g3
+            px-4 py-2 rounded-lg border border-s3
+            hover:bg-s2 hover:text-g1 hover:border-s4
+            disabled:opacity-20 disabled:pointer-events-none
+            cursor-pointer transition-all duration-200
+          "
         >
-          ← Anterior
+          ← Voltar
         </button>
 
-        <span className="font-display font-bold text-[10px] tracking-[.12em] uppercase text-g3">
-          {step + 1} / {TOTAL_SLIDES}
+        <span className="text-[12px] font-medium text-g3 tabular-nums">
+          {step + 1} <span className="text-g3/40">/ {TOTAL_SLIDES}</span>
         </span>
 
         <button
           onClick={next}
           disabled={step === TOTAL_SLIDES - 1}
-          className="font-display font-extrabold text-[12px] tracking-[.1em] uppercase text-white px-6 py-2.5 rounded-xl border-none cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed transition-all"
-          style={{
-            background: 'linear-gradient(135deg, #FF1060, #FF0058)',
-            boxShadow: '0 2px 16px rgba(255,0,88,.3)',
-          }}
+          className="
+            text-[13px] font-semibold text-white
+            px-5 py-2 rounded-lg
+            bg-pk hover:bg-pk2
+            disabled:opacity-20 disabled:pointer-events-none
+            cursor-pointer transition-all duration-200
+          "
         >
           Próximo →
         </button>

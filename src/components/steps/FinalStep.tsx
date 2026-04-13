@@ -9,41 +9,37 @@ export function FinalStep() {
   const { priceMonth, total } = calculateInvestment(avgPib, invDur);
 
   return (
-    <div className="min-h-full flex items-center justify-center p-6">
-      <div className="bg-s1 border border-[rgba(255,255,255,.06)] rounded-3xl p-10 md:p-14 max-w-xl w-full text-center shadow-[0_24px_64px_rgba(0,0,0,.4)]">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-          className="text-6xl mb-5"
+    <div className="min-h-full flex items-center justify-center px-5 py-12">
+      <div className="bg-s1 border border-s3 rounded-2xl p-8 sm:p-12 max-w-lg w-full text-center">
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 14 }}
+          className="text-5xl mb-5 inline-block"
         >🎉</motion.div>
 
-        <h2 className="font-display font-black text-3xl md:text-4xl uppercase leading-[1.05] tracking-tight mb-3">
-          Próximo passo:<br/><span className="text-pk">garantir a exclusividade.</span>
+        <h2 className="font-display font-black text-[28px] sm:text-[34px] uppercase leading-[1.05] tracking-tight mb-3">
+          Próximo passo:<br/><span className="text-pk">garantir exclusividade.</span>
         </h2>
 
-        <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
-          className="h-[2px] w-48 mx-auto mb-5 origin-left"
-          style={{ background: 'linear-gradient(90deg, transparent, #FF0058, #8B5CF6, transparent)' }}
-        />
+        <div className="h-px w-36 mx-auto mb-5 bg-gradient-to-r from-transparent via-pk/50 to-transparent" />
 
-        <p className="text-g2 text-sm leading-relaxed mb-8 max-w-md mx-auto">
+        <p className="text-[14px] text-g2 leading-relaxed mb-8 max-w-sm mx-auto">
           Contrato e pagamento aqui — leva poucos minutos. Sua praça fica reservada a partir da assinatura.
         </p>
 
         {/* Summary */}
-        <div className="bg-[rgba(255,0,88,.06)] border border-[rgba(255,0,88,.18)] rounded-xl p-5 mb-8 text-left">
-          <div className="font-display font-bold text-[10px] tracking-[.12em] uppercase text-pk mb-3">Resumo da proposta</div>
-          <div className="text-sm leading-[2] text-g1">
+        <div className="bg-pk/5 border border-pk/15 rounded-xl p-5 mb-8 text-left">
+          <div className="text-[10px] font-medium text-pk uppercase tracking-wide mb-3">Resumo da proposta</div>
+          <div className="text-[14px] leading-[2] text-g2">
             Cidade: <strong className="text-white">{cities.length ? cities[0].name : '—'}</strong><br/>
             Investimento: <strong className="text-gr">{formatCurrency(total)} ({invDur}x {formatCurrency(priceMonth)}/mês)</strong><br/>
-            <span className="text-g3 text-xs">Enxoval em D15 · Vigência começa na entrega</span>
+            <span className="text-g3 text-[12px]">Enxoval em D15 · Vigência começa na entrega</span>
           </div>
         </div>
 
-        <div className="font-display font-bold text-[10px] tracking-[.14em] uppercase text-g3 mb-5">
-          +10.000 empresas já usam o Aceleraí
-        </div>
+        <div className="text-[10px] font-medium text-g3 uppercase tracking-wide mb-5">+10.000 empresas já usam o Aceleraí</div>
 
         <button onClick={() => go(0)}
-          className="font-display font-bold text-[10px] tracking-[.08em] uppercase text-g2 bg-[rgba(255,255,255,.05)] border border-s5 py-2.5 px-6 rounded-xl cursor-pointer hover:bg-[rgba(255,255,255,.08)] hover:text-g1 transition-all"
+          className="text-[12px] font-medium text-g3 bg-s2 border border-s4 py-2 px-5 rounded-lg cursor-pointer hover:bg-s3 hover:text-g1 transition-all"
         >↺ Novo diagnóstico</button>
       </div>
     </div>
