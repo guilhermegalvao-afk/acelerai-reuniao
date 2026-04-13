@@ -83,8 +83,8 @@ export default function App() {
     <div className="h-screen flex flex-col bg-bg">
 
       {/* ═══ TOP NAV ═══ */}
-      <header className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-s2 bg-s1 relative z-50">
-        {/* Progress */}
+      <header className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-b border-s3 bg-bg relative z-50 overflow-hidden">
+        {/* Progress bar — thin line at bottom */}
         <div
           className="absolute bottom-0 left-0 h-[2px] bg-pk transition-all duration-700 ease-out"
           style={{ width: `${progress}%` }}
@@ -158,7 +158,7 @@ export default function App() {
       </main>
 
       {/* ═══ BOTTOM BAR ═══ */}
-      <footer className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-t border-s2 bg-s1 relative z-50">
+      <footer className="shrink-0 h-14 flex items-center justify-between px-4 sm:px-6 border-t border-s3 bg-bg relative z-50">
         <button
           onClick={prev}
           disabled={step === 0}
