@@ -24,7 +24,7 @@ export function RevenueStep() {
         const b = getBenchmark(seg);
         const v = Number(val);
         const story = v < 50000 ? b.story_fat_low : v >= 500000 ? b.story_fat_high : b.story_fat_mid;
-        return `<strong style="color:white">${seg}.</strong> ${story}`;
+        return <><strong className="text-white">{seg}.</strong> {story}</>;
       }}
     />
   );

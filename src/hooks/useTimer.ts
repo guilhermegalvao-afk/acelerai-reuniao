@@ -11,7 +11,10 @@ export function useTimer() {
 }
 
 export function formatTimer(seconds: number): string {
-  const m = Math.floor(seconds / 60);
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
   const s = seconds % 60;
-  return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  const mm = `${m < 10 ? '0' : ''}${m}`;
+  const ss = `${s < 10 ? '0' : ''}${s}`;
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }

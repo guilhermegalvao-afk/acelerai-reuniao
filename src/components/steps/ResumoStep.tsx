@@ -40,13 +40,13 @@ export function ResumoStep() {
         Tudo o que você <span className="text-pk">me contou.</span>
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 mb-8">
         {/* Score */}
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
           className="bg-pk/8 border border-pk/20 rounded-xl p-5 text-center flex flex-col items-center justify-center"
         >
-          <div className="font-display font-black text-[56px] text-pk leading-none">{disp}</div>
+          <div aria-live="polite" className="font-display font-black text-[56px] text-pk leading-none">{disp}</div>
           <div className="text-[10px] font-medium text-g3 uppercase tracking-wide mt-1">Score</div>
         </motion.div>
 

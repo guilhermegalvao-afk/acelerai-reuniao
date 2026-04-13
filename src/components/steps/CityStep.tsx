@@ -73,8 +73,8 @@ export function CityStep() {
                 <div className="text-[13px] font-semibold text-white leading-tight">{c.name}</div>
                 <div className="text-[11px] text-pk">{formatPibPct(c.pib)} do PIB</div>
               </div>
-              <button onClick={() => removeCity(c.name)}
-                className="text-g3 hover:text-pk text-base leading-none cursor-pointer transition-colors ml-1">×</button>
+              <button onClick={() => removeCity(c.name)} aria-label={`Remover ${c.name}`}
+                className="text-g3 hover:text-pk text-base leading-none cursor-pointer transition-colors p-2 -m-1 rounded-md hover:bg-pk/10">×</button>
             </motion.div>
           ))}
         </AnimatePresence>

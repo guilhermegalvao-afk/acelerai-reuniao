@@ -24,7 +24,7 @@ export function PainStep() {
         className="bg-pk/5 border border-pk/20 border-l-4 border-l-pk rounded-xl p-6 sm:p-8 mb-8 text-left"
       >
         <div className="text-[11px] font-medium text-pk uppercase tracking-wide mb-3">Potencial incremental — 6 meses</div>
-        <div className="font-display font-black text-[48px] sm:text-[64px] md:text-[72px] text-pk leading-none mb-3">
+        <div className="font-display font-black text-[36px] sm:text-[48px] md:text-[64px] lg:text-[72px] text-pk leading-none mb-3 break-words">
           {formatCurrency(pain.pain6)}
         </div>
         <div className="text-[13px] leading-relaxed text-g2">

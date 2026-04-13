@@ -7,12 +7,14 @@ export function useKeyboard() {
 
   useEffect(() => {
     function handleKeydown(e: KeyboardEvent) {
+      const el = e.target;
       if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement
       ) return;
 
-      if (e.key === 'ArrowRight' || e.key === 'Enter') nextSlide();
+      if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
     }
 

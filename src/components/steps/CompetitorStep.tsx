@@ -18,8 +18,8 @@ export function CompetitorStep() {
       insight={(val) => {
         if (!val || !seg) return null;
         const b = getBenchmark(seg);
-        if (val === 'sim') return `⚡ ${b.story_conc_sim}`;
-        if (val === 'nao') return `✓ ${b.story_conc_nao}`;
+        if (val === 'sim') return <>⚡ {b.story_conc_sim}</>;
+        if (val === 'nao') return <>✓ {b.story_conc_nao}</>;
         return null;
       }}
     />

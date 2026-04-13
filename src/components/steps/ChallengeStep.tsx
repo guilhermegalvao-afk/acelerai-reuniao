@@ -24,7 +24,13 @@ export function ChallengeStep() {
         const b = getBenchmark(seg);
         const key = `story_desafio_${val === 'leads' ? 'visibilidade' : val}`;
         const story = (b as Record<string, unknown>)[key] || b.story_desafio_visibilidade;
-        return `${story}<br/><span style="color:#FF0058;font-weight:700">CPL: R$${b.cpl} · ROAS: ${b.roas}x · Conv: ${b.conv}%</span>`;
+        return (
+          <>
+            {String(story)}
+            <br/>
+            <span className="text-pk font-semibold">CPL: R${b.cpl} · ROAS: {b.roas}x · Conv: {b.conv}%</span>
+          </>
+        );
       }}
     />
   );

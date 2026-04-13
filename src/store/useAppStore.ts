@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { AppState, SelectedCity, Segment, IdkFlags } from '@/types';
 import { TOTAL_SLIDES, getPhase } from '@/data/phases';
 
@@ -62,7 +63,7 @@ const XP_VALUES: Record<string, number> = {
   metaObj: 3, prox90: 3,
 };
 
-export const useAppStore = create<AppStore>((set, get) => ({
+export const useAppStore = create<AppStore>()(persist((set, get) => ({
   ...initialState,
   currentSlide: 0,
   timerSec: 0,
@@ -137,4 +138,16 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (s.hist_artista) score += 5;
     return Math.min(score, 100);
   },
+}), {
+  name: 'acelerai-diagnostico',
+  partialize: (state) => ({
+    seg: state.seg, subseg: state.subseg, cities: state.cities,
+    fat: state.fat, desafio: state.desafio, mid: state.mid,
+    leads: state.leads, conv: state.conv, tick: state.tick,
+    idks: state.idks, conc: state.conc, hist_artista: state.hist_artista,
+    instaLevel: state.instaLevel, metaObj: state.metaObj, decisor: state.decisor,
+    celeb: state.celeb, brandC: state.brandC, company: state.company,
+    tagline: state.tagline, invDur: state.invDur, currentSlide: state.currentSlide,
+    xp: state.xp,
+  }),
 }));

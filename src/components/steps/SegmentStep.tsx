@@ -35,7 +35,7 @@ export function SegmentStep() {
       <p className="text-[14px] text-g2 mb-8">Cada resposta desbloqueia dados exclusivos do seu mercado.</p>
 
       {/* Grid of segments */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
         {SEGMENTS.map((s, idx) => {
           const on = seg === s.v;
           return (
@@ -75,7 +75,7 @@ export function SegmentStep() {
       {/* Insight */}
       {bench && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="bg-pk/5 border-l-2 border-l-pk rounded-r-lg px-4 py-3 mb-8 text-[13px] leading-relaxed text-g2"
+          className="bg-pk/10 border-l-2 border-l-pk rounded-r-lg px-4 py-3 mb-8 text-[13px] leading-relaxed text-g1"
         >
           <strong className="text-white">{seg}.</strong> {bench.story_seg}
           <div className="mt-2 text-pk font-semibold text-[12px]">CPL: R${bench.cpl} · Conv: {bench.conv}% · ROAS: {bench.roas}x</div>

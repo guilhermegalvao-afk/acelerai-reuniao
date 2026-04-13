@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import type { AppState } from '@/types';
 
@@ -13,7 +14,7 @@ interface Props {
   options: Option[];
   multi?: boolean;
   nextStep: number;
-  insight?: (value: unknown) => string | null;
+  insight?: (value: unknown) => ReactNode | null;
 }
 
 export function DiagStep({ tag, title, accent, subtitle, stateKey, options, multi = false, nextStep, insight }: Props) {
@@ -57,25 +58,31 @@ export function DiagStep({ tag, title, accent, subtitle, stateKey, options, mult
       )}
 
       {/* Options grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
+      <div role={multi ? 'group' : 'radiogroup'} aria-label={title + ' ' + accent}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8"
+      >
         {options.map((o, i) => {
           const on = isOn(o.value);
           return (
             <motion.button key={o.value}
+              role={multi ? 'checkbox' : 'radio'}
+              aria-checked={on}
+              aria-label={o.label}
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.04 + i * 0.025 }}
+              transition={{ delay: 0.04 + i * 0.015 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => pick(o.value)}
               className={`
                 flex items-center gap-3 w-full text-left
                 px-4 py-3.5 rounded-xl border cursor-pointer
                 transition-all duration-200
+                focus-visible:ring-2 focus-visible:ring-pk/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg
                 ${on
-                  ? 'bg-pk/8 border-pk/40 text-white'
+                  ? 'bg-pk/10 border-pk/40 text-white'
                   : 'bg-s1 border-s3 text-g2 hover:border-s5 hover:bg-s2'
                 }
               `}
             >
-              {/* Radio dot */}
               <span className={`
                 w-[18px] h-[18px] rounded-full border-2 shrink-0
                 flex items-center justify-center transition-all duration-200
@@ -95,9 +102,10 @@ export function DiagStep({ tag, title, accent, subtitle, stateKey, options, mult
       {/* Insight */}
       {insightText && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-          className="bg-pk/5 border-l-2 border-l-pk rounded-r-lg px-4 py-3 mb-8 text-[13px] leading-relaxed text-g2"
-          dangerouslySetInnerHTML={{ __html: insightText }}
-        />
+          className="bg-pk/10 border-l-2 border-l-pk rounded-r-lg px-4 py-3 mb-8 text-[13px] leading-relaxed text-g1"
+        >
+          {insightText}
+        </motion.div>
       )}
 
       {/* CTA */}

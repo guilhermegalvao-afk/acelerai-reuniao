@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useEffect } from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import { useTimer } from '@/hooks/useTimer';
 import { useKeyboard } from '@/hooks/useKeyboard';
@@ -22,6 +23,7 @@ import { ResumoStep } from '@/components/steps/ResumoStep';
 import { PainStep } from '@/components/steps/PainStep';
 import { PlaceholderStep } from '@/components/steps/PlaceholderStep';
 import { FinalStep } from '@/components/steps/FinalStep';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 function StepContent() {
   const step = useAppStore(s => s.currentSlide);
@@ -70,6 +72,12 @@ export default function App() {
   const goTo = useAppStore(s => s.goToSlide);
   const phase = getPhase(step);
   const progress = (step / (TOTAL_SLIDES - 1)) * 100;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to top on step change
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [step]);
 
   return (
     <div className="h-screen flex flex-col bg-bg">
@@ -88,23 +96,26 @@ export default function App() {
         </div>
 
         {/* Phase pills — center */}
-        <nav className="hidden sm:flex items-center gap-1 mx-4">
+        <nav className="hidden sm:flex items-center gap-1 mx-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {PHASES.map((p, i) => {
             const active = i === phase.seg;
             const done = i < phase.seg;
+            const future = i > phase.seg;
             return (
               <button
                 key={i}
-                onClick={() => goTo(p.range[0])}
+                onClick={() => !future && goTo(p.range[0])}
+                disabled={future}
+                aria-label={`Fase: ${p.lbl}`}
                 className={`
                   flex items-center gap-1.5 px-3 py-1.5 rounded-lg
-                  text-[11px] font-medium tracking-wide cursor-pointer
+                  text-[11px] font-medium tracking-wide
                   transition-all duration-200 border
                   ${active
-                    ? 'text-pk border-pk/30 bg-pk/8'
+                    ? 'text-pk border-pk/30 bg-pk/8 cursor-pointer'
                     : done
-                      ? 'text-g3 border-transparent hover:text-g2 hover:bg-s2'
-                      : 'text-g3/40 border-transparent cursor-default'
+                      ? 'text-g3 border-transparent hover:text-g2 hover:bg-s2 cursor-pointer'
+                      : 'text-g3/30 border-transparent pointer-events-none'
                   }
                 `}
               >
@@ -130,7 +141,7 @@ export default function App() {
       </header>
 
       {/* ═══ CONTENT ═══ */}
-      <main className="flex-1 overflow-hidden relative">
+      <main className="flex-1 overflow-hidden relative" aria-label="Diagnóstico estratégico">
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -138,9 +149,10 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            ref={scrollRef}
             className="absolute inset-0 overflow-y-auto overscroll-contain"
           >
-            <StepContent />
+            <ErrorBoundary><StepContent /></ErrorBoundary>
           </motion.div>
         </AnimatePresence>
       </main>
@@ -150,15 +162,17 @@ export default function App() {
         <button
           onClick={prev}
           disabled={step === 0}
+          aria-label="Voltar ao passo anterior"
           className="
-            text-[13px] font-medium text-g3
-            px-4 py-2 rounded-lg border border-s3
+            text-[13px] font-medium text-g3 shrink-0
+            px-3 sm:px-4 py-2 rounded-lg border border-s3
             hover:bg-s2 hover:text-g1 hover:border-s4
             disabled:opacity-20 disabled:pointer-events-none
             cursor-pointer transition-all duration-200
           "
         >
-          ← Voltar
+          <span className="sm:hidden">←</span>
+          <span className="hidden sm:inline">← Voltar</span>
         </button>
 
         <span className="text-[12px] font-medium text-g3 tabular-nums">
@@ -168,15 +182,17 @@ export default function App() {
         <button
           onClick={next}
           disabled={step === TOTAL_SLIDES - 1}
+          aria-label="Próximo passo"
           className="
-            text-[13px] font-semibold text-white
-            px-5 py-2 rounded-lg
+            text-[13px] font-semibold text-white shrink-0
+            px-4 sm:px-5 py-2 rounded-lg
             bg-pk hover:bg-pk2
             disabled:opacity-20 disabled:pointer-events-none
             cursor-pointer transition-all duration-200
           "
         >
-          Próximo →
+          <span className="sm:hidden">→</span>
+          <span className="hidden sm:inline">Próximo →</span>
         </button>
       </footer>
     </div>
