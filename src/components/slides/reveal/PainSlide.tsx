@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
-import { Tag } from '@/components/ui/Tag';
-import { Button } from '@/components/ui/Button';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { calculatePain } from '@/lib/calculators';
 import { formatCurrency, formatNumber } from '@/lib/formatters';
 
@@ -11,10 +10,13 @@ export function PainSlide() {
   const pain = calculatePain(state);
 
   return (
-    <div className="flex items-center justify-center flex-col text-center h-full p-6 overflow-y-auto">
-      <div className="absolute inset-0 z-0 bg-reveal-grad" />
-      <div className="relative z-10 max-w-[680px] w-full">
-        <Tag className="justify-center mb-3">Fase 2 · Revelação · O custo da inação</Tag>
+    <div className="relative flex items-center justify-center flex-col text-center h-full overflow-y-auto px-6 py-8">
+      <SlideBackground variant="reveal" />
+      <div className="relative z-10 max-w-[700px] w-full">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="inline-flex items-center gap-2 font-display font-bold text-[10px] tracking-[.16em] uppercase text-pk mb-4 justify-center w-full">
+          <span className="w-[5px] h-[5px] rounded-full bg-pk shadow-[0_0_10px_rgba(255,0,88,.7)] animate-blink" />
+          Fase 2 · Revelação · O custo da inação
+        </motion.div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -80,9 +82,18 @@ export function PainSlide() {
           ))}
         </div>
 
-        <Button onClick={() => goToSlide(15)}>
+        <motion.button
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => goToSlide(15)}
+          className="font-display font-extrabold text-[14px] tracking-[.12em] uppercase text-white py-3.5 px-10 rounded-[12px] border-none cursor-pointer"
+          style={{
+            background: 'linear-gradient(135deg, #FF1060, #FF0058, #CC0050)',
+            boxShadow: '0 4px 28px rgba(255,0,88,.35), 0 0 60px rgba(255,0,88,.1)',
+          }}
+        >
           Ver benchmark do setor →
-        </Button>
+        </motion.button>
       </div>
     </div>
   );

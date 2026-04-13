@@ -166,9 +166,11 @@ body::before {
 .animate-ctaPulse { animation: ctaPulse 3s ease-in-out infinite; }
 .animate-revealLine { animation: revealLine .8s ease .3s forwards; }
 
-/* ═══ BACKGROUNDS ══════════════════════════════ */
-.bg-default-grad::before {
-  content: ''; position: absolute; inset: 0;
+/* ═══ BACKGROUNDS — absolute positioned overlays ══════ */
+.slide-bg {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.slide-bg-default {
   background:
     radial-gradient(ellipse 70% 60% at 85% 50%, rgba(255,0,88,.08) 0%, transparent 65%),
     radial-gradient(ellipse 50% 50% at 15% 80%, rgba(139,92,246,.05) 0%, transparent 60%),
@@ -176,25 +178,44 @@ body::before {
     radial-gradient(ellipse 45% 40% at 10% 30%, rgba(46,134,255,.03) 0%, transparent 55%),
     linear-gradient(160deg, var(--color-bg) 0%, #0C0C18 50%, #0E0E1A 100%);
 }
-.bg-reveal-grad::before {
-  content: ''; position: absolute; inset: 0;
+.slide-bg-reveal {
   background:
     radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,0,88,.16) 0%, transparent 50%),
     radial-gradient(ellipse 60% 50% at 30% 30%, rgba(200,0,120,.09) 0%, transparent 55%),
     radial-gradient(ellipse 50% 45% at 70% 70%, rgba(139,92,246,.11) 0%, transparent 55%),
     linear-gradient(180deg, rgba(255,0,88,.07) 0%, transparent 35%), var(--color-bg);
 }
-.bg-solution-grad::before {
-  content: ''; position: absolute; inset: 0;
+.slide-bg-solution {
   background:
     radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,200,100,.09) 0%, transparent 55%),
     radial-gradient(ellipse 50% 50% at 70% 30%, rgba(255,0,88,.06) 0%, transparent 55%),
     linear-gradient(180deg, rgba(0,200,100,.04) 0%, transparent 30%), var(--color-bg);
 }
-.bg-close-grad::before {
-  content: ''; position: absolute; inset: 0;
+.slide-bg-close {
   background:
     radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,0,88,.12) 0%, transparent 55%),
     radial-gradient(ellipse 50% 50% at 30% 70%, rgba(139,92,246,.08) 0%, transparent 55%),
     linear-gradient(180deg, rgba(255,0,88,.05) 0%, transparent 30%), var(--color-bg);
 }
+
+/* ═══ PINK ACCENT BAR (top of slide) ════════════════ */
+.pk-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(255,0,88,.5), rgba(139,92,246,.3), transparent);
+}
+
+/* ═══ RANGE SLIDER STYLING ══════════════════════════ */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px; border-radius: 4px;
+  background: var(--color-s3); outline: none; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--color-pk);
+  box-shadow: 0 0 12px rgba(255,0,88,.5), 0 0 24px rgba(255,0,88,.2);
+  cursor: pointer; border: 2px solid rgba(255,255,255,.2);
+}
+input[type="range"]:disabled { opacity: 0.3; cursor: not-allowed; }
+input[type="range"]:disabled::-webkit-slider-thumb { cursor: not-allowed; }

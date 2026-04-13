@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
-import { Tag } from '@/components/ui/Tag';
-import { Button } from '@/components/ui/Button';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { InsightBox } from '@/components/ui/InsightBox';
 import { runSimulation } from '@/lib/calculators';
 import { formatCurrency, formatNumber } from '@/lib/formatters';
@@ -31,10 +30,13 @@ export function SimulatorSlide() {
   ];
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto p-6 lg:p-8">
-      <div className="absolute inset-0 z-0 bg-default-grad" />
-      <div className="relative z-10 max-w-[820px] mx-auto w-full">
-        <Tag className="mb-3">Fase 1 · Diagnóstico · Simulador</Tag>
+    <div className="relative flex flex-col h-full overflow-y-auto">
+      <SlideBackground />
+      <div className="relative z-10 flex-1 p-6 lg:p-10 max-w-[860px] mx-auto w-full">
+        <div className="inline-flex items-center gap-2 font-display font-bold text-[10px] tracking-[.16em] uppercase text-pk mb-3">
+          <span className="w-[5px] h-[5px] rounded-full bg-pk shadow-[0_0_10px_rgba(255,0,88,.7)] animate-blink" />
+          Fase 1 · Diagnóstico · Simulador
+        </div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -86,16 +88,6 @@ export function SimulatorSlide() {
                 value={s.value}
                 disabled={idks[s.key]}
                 onChange={e => handleSliderChange(s.key, Number(e.target.value))}
-                className="
-                  w-full h-1.5 rounded-full appearance-none cursor-pointer
-                  bg-s3 disabled:opacity-30
-                  [&::-webkit-slider-thumb]:appearance-none
-                  [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4
-                  [&::-webkit-slider-thumb]:rounded-full
-                  [&::-webkit-slider-thumb]:bg-pk
-                  [&::-webkit-slider-thumb]:shadow-[0_0_12px_rgba(255,0,88,.5)]
-                  [&::-webkit-slider-thumb]:cursor-pointer
-                "
               />
             </motion.div>
           ))}
@@ -138,11 +130,21 @@ export function SimulatorSlide() {
           </InsightBox>
         )}
 
-        <div className="mt-6">
-          <Button onClick={() => goToSlide(8)}>
-            Próximo →
-          </Button>
-        </div>
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => goToSlide(8)}
+          className="mt-6 font-display font-extrabold text-[14px] tracking-[.12em] uppercase text-white py-3.5 px-10 rounded-[12px] border-none cursor-pointer"
+          style={{
+            background: 'linear-gradient(135deg, #FF1060, #FF0058, #CC0050)',
+            boxShadow: '0 4px 28px rgba(255,0,88,.35), 0 0 60px rgba(255,0,88,.1)',
+          }}
+        >
+          Próximo →
+        </motion.button>
       </div>
     </div>
   );

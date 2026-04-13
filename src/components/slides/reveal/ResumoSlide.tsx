@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
-import { Tag } from '@/components/ui/Tag';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { ScoreCard } from '@/components/ui/ScoreCard';
-import { StatCard } from '@/components/ui/StatCard';
 import { InsightBox } from '@/components/ui/InsightBox';
-import { Button } from '@/components/ui/Button';
 import { formatCurrency, formatNumber } from '@/lib/formatters';
 import { getBenchmark } from '@/data/benchmarks';
 
@@ -29,10 +27,13 @@ export function ResumoSlide() {
   const idkCount = Object.values(idks).filter(Boolean).length;
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto p-6 lg:p-8">
-      <div className="absolute inset-0 z-0 bg-reveal-grad" />
-      <div className="relative z-10 max-w-[820px] mx-auto w-full">
-        <Tag className="mb-3">Resumo do diagnóstico</Tag>
+    <div className="relative flex flex-col h-full overflow-y-auto">
+      <SlideBackground variant="reveal" />
+      <div className="relative z-10 flex-1 p-6 lg:p-10 max-w-[860px] mx-auto w-full">
+        <div className="inline-flex items-center gap-2 font-display font-bold text-[10px] tracking-[.16em] uppercase text-pk mb-3">
+          <span className="w-[5px] h-[5px] rounded-full bg-pk shadow-[0_0_10px_rgba(255,0,88,.7)] animate-blink" />
+          Resumo do diagnóstico
+        </div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -45,11 +46,22 @@ export function ResumoSlide() {
         </motion.h2>
 
         {/* Score + Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 mb-6">
           <ScoreCard score={score} />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
             {cards.map((card, i) => (
-              <StatCard key={i} icon={card.icon} label={card.lbl} value={card.val} sub={card.sub} delay={i * 0.05} />
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
+                className="bg-s1 border border-s5 rounded-[14px] p-3 border-t-2 border-t-pk hover:-translate-y-[3px] transition-transform duration-300"
+              >
+                <div className="text-base mb-1">{card.icon}</div>
+                <div className="font-display font-bold text-[9px] tracking-[.12em] uppercase text-pk mb-0.5">{card.lbl}</div>
+                <div className="font-display font-black text-[15px] text-w mb-0.5">{card.val}</div>
+                <div className="font-body text-[10px] text-g3">{card.sub}</div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -91,9 +103,18 @@ export function ResumoSlide() {
           {bench.story_seg.split('.').slice(0, 2).join('.') + '.'}
         </motion.div>
 
-        <Button onClick={() => goToSlide(14)}>
+        <motion.button
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => goToSlide(14)}
+          className="font-display font-extrabold text-[14px] tracking-[.12em] uppercase text-white py-3.5 px-10 rounded-[12px] border-none cursor-pointer"
+          style={{
+            background: 'linear-gradient(135deg, #FF1060, #FF0058, #CC0050)',
+            boxShadow: '0 4px 28px rgba(255,0,88,.35), 0 0 60px rgba(255,0,88,.1)',
+          }}
+        >
           Ver o que os dados mostram →
-        </Button>
+        </motion.button>
       </div>
     </div>
   );

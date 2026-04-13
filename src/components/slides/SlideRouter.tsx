@@ -238,8 +238,8 @@ function PlaceholderSlide({ index }: { index: number }) {
   const data = titles[index] || { tag: 'Slide', title: 'Conteúdo', accent: 'em breve.' };
 
   return (
-    <div className="flex items-center justify-center flex-col text-center h-full p-6 overflow-y-auto">
-      <div className="absolute inset-0 z-0 bg-default-grad" />
+    <div className="relative flex items-center justify-center flex-col text-center h-full overflow-y-auto px-6 py-8">
+      <div className="slide-bg slide-bg-default" />
       <div className="relative z-10 max-w-[600px] w-full">
         <motion.div
           initial={{ opacity: 0, y: 10 }}

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { Button } from '@/components/ui/Button';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { calculateInvestment } from '@/lib/calculators';
 import { formatCurrency } from '@/lib/formatters';
 
@@ -17,13 +16,18 @@ export function FinalSlide() {
   const cityName = cities.length ? cities[0].name : '—';
 
   return (
-    <div className="flex items-center justify-center flex-col h-full p-6 overflow-y-auto">
-      <div className="absolute inset-0 z-0 bg-reveal-grad" />
-      <div className="absolute inset-0 pointer-events-none" style={{
+    <div className="relative flex items-center justify-center flex-col h-full overflow-y-auto px-6 py-8">
+      <SlideBackground variant="reveal" />
+      <div className="absolute inset-0 z-0 pointer-events-none" style={{
         background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,0,88,.2) 0%, transparent 55%)',
       }} />
 
-      <GlassCard className="text-center max-w-[580px]">
+      <motion.div
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
+        className="relative z-10 bg-[rgba(12,14,22,.75)] backdrop-blur-[24px] border border-[rgba(255,255,255,.08)] rounded-[24px] p-10 md:p-14 max-w-[580px] w-[90%] shadow-[0_24px_64px_rgba(0,0,0,.5)] text-center"
+      >
         <motion.div
           initial={{ scale: 0, rotate: -15 }}
           animate={{ scale: 1, rotate: 0 }}
@@ -89,10 +93,13 @@ export function FinalSlide() {
           +10.000 empresas já usam o Aceleraí
         </div>
 
-        <Button variant="ghost" onClick={() => goToSlide(0)} className="text-xs py-2 px-5">
+        <button
+          onClick={() => goToSlide(0)}
+          className="font-display font-bold text-[10px] tracking-[.1em] uppercase text-g2 bg-[rgba(255,255,255,.05)] border border-s5 py-2 px-5 rounded-[10px] cursor-pointer hover:bg-[rgba(255,255,255,.08)] hover:text-g1 transition-all mt-1.5"
+        >
           ↺ Novo diagnóstico
-        </Button>
-      </GlassCard>
+        </button>
+      </motion.div>
     </div>
   );
 }

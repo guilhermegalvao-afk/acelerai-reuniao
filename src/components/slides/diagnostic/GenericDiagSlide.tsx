@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/store/useAppStore';
-import { Tag } from '@/components/ui/Tag';
-import { OptionPill } from '@/components/ui/OptionPill';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { InsightBox } from '@/components/ui/InsightBox';
-import { Button } from '@/components/ui/Button';
 import type { AppState } from '@/types';
 
 interface Option {
@@ -52,10 +50,13 @@ export function GenericDiagSlide({
   const insightData = insight ? insight(value as string | string[] | null) : null;
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto p-6 lg:p-8">
-      <div className="absolute inset-0 z-0 bg-default-grad" />
-      <div className="relative z-10 max-w-[820px] mx-auto w-full">
-        <Tag className="mb-3">{tag}</Tag>
+    <div className="relative flex flex-col h-full overflow-y-auto">
+      <SlideBackground />
+      <div className="relative z-10 flex-1 p-6 lg:p-10 max-w-[860px] mx-auto w-full">
+        <div className="inline-flex items-center gap-2 font-display font-bold text-[10px] tracking-[.16em] uppercase text-pk mb-3">
+          <span className="w-[5px] h-[5px] rounded-full bg-pk shadow-[0_0_10px_rgba(255,0,88,.7)] animate-blink" />
+          {tag}
+        </div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -78,21 +79,39 @@ export function GenericDiagSlide({
           </motion.p>
         )}
 
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap gap-2.5 mb-6">
           {options.map((opt, i) => (
-            <motion.div
+            <motion.button
               key={opt.value}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 + i * 0.03 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => handleSelect(opt.value)}
+              className={`
+                relative flex items-center gap-3
+                px-5 py-3.5 min-w-[150px]
+                rounded-[14px] cursor-pointer
+                transition-all duration-300
+                backdrop-blur-[8px] border
+                ${isSelected(opt.value)
+                  ? 'bg-[rgba(255,0,88,.12)] border-pk text-w shadow-[0_0_0_1px_rgba(255,0,88,.4),0_0_28px_rgba(255,0,88,.18),0_8px_32px_rgba(255,0,88,.1)]'
+                  : 'bg-[rgba(14,16,24,.8)] border-s5 text-g2 hover:border-[rgba(255,0,88,.3)] hover:bg-[rgba(255,0,88,.04)]'
+                }
+              `}
             >
-              <OptionPill
-                icon={opt.icon}
-                label={opt.label}
-                selected={isSelected(opt.value)}
-                onClick={() => handleSelect(opt.value)}
-              />
-            </motion.div>
+              <span className={`
+                w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px]
+                transition-all duration-300 flex-shrink-0
+                ${isSelected(opt.value)
+                  ? 'border-pk bg-pk text-w shadow-[0_0_12px_rgba(255,0,88,.5)]'
+                  : 'border-s5 text-transparent'
+                }
+              `}>✓</span>
+              {opt.icon && <span className="text-lg">{opt.icon}</span>}
+              <span className="font-display font-bold text-[13px] tracking-[.06em] uppercase">{opt.label}</span>
+            </motion.button>
           ))}
         </div>
 
@@ -103,16 +122,21 @@ export function GenericDiagSlide({
         )}
 
         {hasValue && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mt-6"
+          <motion.button
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => goToSlide(nextSlide)}
+            className="mt-6 font-display font-extrabold text-[14px] tracking-[.12em] uppercase text-white py-3.5 px-10 rounded-[12px] border-none cursor-pointer"
+            style={{
+              background: 'linear-gradient(135deg, #FF1060, #FF0058, #CC0050)',
+              boxShadow: '0 4px 28px rgba(255,0,88,.35), 0 0 60px rgba(255,0,88,.1)',
+            }}
           >
-            <Button onClick={() => goToSlide(nextSlide)}>
-              Próximo →
-            </Button>
-          </motion.div>
+            Próximo →
+          </motion.button>
         )}
       </div>
     </div>

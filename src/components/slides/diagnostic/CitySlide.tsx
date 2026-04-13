@@ -1,9 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useMemo } from 'react';
 import { useAppStore } from '@/store/useAppStore';
-import { Tag } from '@/components/ui/Tag';
+import { SlideBackground } from '@/components/ui/SlideBackground';
 import { InsightBox } from '@/components/ui/InsightBox';
-import { Button } from '@/components/ui/Button';
 import { PIB } from '@/data/pib';
 import { formatPibPct, pibLabel } from '@/lib/formatters';
 
@@ -36,10 +35,13 @@ export function CitySlide() {
   const topCity = [...cities].sort((a, b) => b.pib - a.pib)[0];
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto p-6 lg:p-8">
-      <div className="absolute inset-0 z-0 bg-default-grad" />
-      <div className="relative z-10 max-w-[820px] mx-auto w-full">
-        <Tag className="mb-3">Fase 1 · Diagnóstico · Praça</Tag>
+    <div className="relative flex flex-col h-full overflow-y-auto">
+      <SlideBackground />
+      <div className="relative z-10 flex-1 p-6 lg:p-10 max-w-[860px] mx-auto w-full">
+        <div className="inline-flex items-center gap-2 font-display font-bold text-[10px] tracking-[.16em] uppercase text-pk mb-3">
+          <span className="w-[5px] h-[5px] rounded-full bg-pk shadow-[0_0_10px_rgba(255,0,88,.7)] animate-blink" />
+          Fase 1 · Diagnóstico · Praça
+        </div>
 
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -159,15 +161,21 @@ export function CitySlide() {
         </InsightBox>
 
         {cities.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mt-6"
+          <motion.button
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => goToSlide(5)}
+            className="mt-6 font-display font-extrabold text-[14px] tracking-[.12em] uppercase text-white py-3.5 px-10 rounded-[12px] border-none cursor-pointer"
+            style={{
+              background: 'linear-gradient(135deg, #FF1060, #FF0058, #CC0050)',
+              boxShadow: '0 4px 28px rgba(255,0,88,.35), 0 0 60px rgba(255,0,88,.1)',
+            }}
           >
-            <Button onClick={() => goToSlide(5)}>
-              Próximo →
-            </Button>
-          </motion.div>
+            Próximo →
+          </motion.button>
         )}
       </div>
     </div>
