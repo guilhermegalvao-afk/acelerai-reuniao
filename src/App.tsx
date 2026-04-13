@@ -165,20 +165,22 @@ export default function App() {
         </div>
 
         {/* Content */}
-        <main className="flex-1 overflow-hidden relative" aria-label="Diagnóstico estratégico">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step}
-              ref={scrollRef}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-              className="absolute inset-0 overflow-y-auto overscroll-contain"
-            >
-              <ErrorBoundary><StepContent /></ErrorBoundary>
-            </motion.div>
-          </AnimatePresence>
+        <main ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden bg-bg" aria-label="Diagnóstico estratégico">
+          <div className="min-h-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div className="w-full max-w-[800px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ErrorBoundary><StepContent /></ErrorBoundary>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </main>
 
         {/* Footer */}
